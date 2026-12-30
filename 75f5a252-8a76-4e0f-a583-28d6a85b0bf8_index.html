@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高伊琪 · 个人简历</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --bg:#f4f7fb;
+    --ink:#16233a;
+    --ink-soft:#51607a;
+    --line:#e3eaf3;
+    --brand:#2563d8;
+    --brand-2:#0ea5a5;
+    --ai:#6366f1;
+    --train:#0ea5a5;
+    --sales:#f59e0b;
+    --card:#ffffff;
+    --shadow:0 10px 30px rgba(22,35,58,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.7;
+  }
+  /* ============ 登录页 ============ */
+  #login{
+    position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#1b3a7a 0%,#2563d8 45%,#0ea5a5 100%);padding:24px;
+  }
+  #login.hidden{display:none}
+  .login-card{
+    width:100%;max-width:380px;background:#fff;border-radius:22px;padding:40px 32px;box-shadow:0 24px 60px rgba(0,0,0,.25);
+    text-align:center;animation:pop .35s ease;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  .login-logo{
+    width:60px;height:60px;border-radius:18px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:26px;font-weight:900;
+  }
+  .login-card h1{font-size:22px;font-weight:700;margin-bottom:6px}
+  .login-card p{color:var(--ink-soft);font-size:14px;margin-bottom:26px}
+  .login-field input{
+    width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;outline:none;
+    transition:border-color .2s,box-shadow .2s;background:#f8fafc;
+  }
+  .login-field input:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(37,99,216,.12);background:#fff}
+  .login-btn{
+    width:100%;margin-top:16px;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:transform .15s,opacity .2s;
+  }
+  .login-btn:hover{opacity:.92}
+  .login-btn:active{transform:scale(.98)}
+  .login-err{color:#e11d48;font-size:13px;margin-top:12px;min-height:18px}
+  .login-card.shake{animation:shake .3s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .login-tip{margin-top:18px;font-size:12px;color:#94a3b8}
+
+  /* ============ 简历页框架 ============ */
+  #resume{display:none;max-width:960px;margin:0 auto;padding:0 20px 60px}
+  #resume.show{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  /* 顶部导航 */
+  .nav{
+    position:sticky;top:0;z-index:20;display:flex;gap:4px;margin:20px 0 26px;padding:8px;
+    background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:18px;box-shadow:var(--shadow);
+    overflow-x:auto;
+  }
+  .nav button{
+    flex:1;white-space:nowrap;border:none;background:transparent;padding:11px 14px;border-radius:12px;
+    font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer;transition:all .2s;font-family:inherit;
+  }
+  .nav button.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 6px 16px rgba(37,99,216,.3)}
+  .nav button:not(.active):hover{background:var(--bg);color:var(--ink)}
+
+  /* 视图切换 */
+  .view{display:none;animation:viewIn .35s ease}
+  .view.active{display:block}
+  @keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .hero{
+    background:linear-gradient(135deg,#1b3a7a 0%,#2563d8 50%,#0ea5a5 100%);
+    border-radius:26px;color:#fff;padding:44px 36px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hero h1{font-size:34px;font-weight:900;letter-spacing:1px}
+  .hero .tagline{margin-top:6px;font-size:15px;opacity:.9}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-size:14px;position:relative;z-index:1}
+  .hero-meta span{display:inline-flex;align-items:center;gap:6px}
+
+  .section-title{font-size:20px;font-weight:700;margin:30px 0 18px;display:flex;align-items:center;gap:10px}
+  .section-title::before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(var(--brand),var(--brand-2))}
+
+  /* 三大核心能力 */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-card{
+    background:var(--card);border-radius:20px;padding:26px 22px;box-shadow:var(--shadow);border-top:4px solid;
+    transition:transform .2s;
+  }
+  .skill-card:hover{transform:translateY(-4px)}
+  .skill-card.ai{border-color:var(--ai)}
+  .skill-card.train{border-color:var(--train)}
+  .skill-card.sales{border-color:var(--sales)}
+  .skill-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+  .ai .skill-icon{background:rgba(99,102,241,.12);color:var(--ai)}
+  .train .skill-icon{background:rgba(14,165,165,.12);color:var(--train)}
+  .sales .skill-icon{background:rgba(245,158,11,.14);color:var(--sales)}
+  .skill-card h3{font-size:17px;font-weight:700;margin-bottom:10px}
+  .skill-card ul{list-style:none}
+  .skill-card li{font-size:13.5px;color:var(--ink-soft);padding:5px 0 5px 16px;position:relative}
+  .skill-card li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5}
+  .skill-card.ai li::before{color:var(--ai)}
+  .skill-card.train li::before{color:var(--train)}
+  .skill-card.sales li::before{color:var(--sales)}
+  .skill-card .metric{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px}
+  .ai .chip{background:rgba(99,102,241,.1);color:var(--ai)}
+  .train .chip{background:rgba(14,165,165,.1);color:var(--train)}
+  .sales .chip{background:rgba(245,158,11,.12);color:var(--sales)}
+
+  /* 工作经历卡片 */
+  .exp-list{display:flex;flex-direction:column;gap:20px}
+  .job{
+    background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:28px 28px 24px;position:relative;
+    border-left:4px solid var(--brand);transition:transform .2s;
+  }
+  .job:hover{transform:translateY(-3px)}
+  .job.featured{border-left-color:var(--brand-2)}
+  .job-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:baseline}
+  .job-head h3{font-size:17px;font-weight:700}
+  .job-head .date{font-size:13px;color:var(--brand);font-weight:600;white-space:nowrap;background:rgba(37,99,216,.08);padding:4px 12px;border-radius:999px}
+  .job-org{font-size:13.5px;color:var(--ink-soft);margin:6px 0 14px;display:flex;align-items:center;gap:6px}
+  .job-role{font-size:13px;color:var(--brand-2);font-weight:600}
+  .job ul{padding-left:18px}
+  .job li{font-size:14px;color:var(--ink-soft);margin:7px 0}
+  .job li b{color:var(--ink)}
+  .job-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12px;color:var(--ink-soft);background:var(--bg);padding:4px 11px;border-radius:8px}
+
+  /* 双栏 */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .panel{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:24px 26px}
+  .panel h3{font-size:16px;font-weight:700;margin-bottom:14px}
+  .edu-item{margin-bottom:14px}
+  .edu-item .t{font-weight:600;font-size:14.5px}
+  .edu-item .d{font-size:13px;color:var(--ink-soft)}
+  .edu-item p{font-size:13.5px;color:var(--ink-soft);margin-top:4px}
+  .lang-list{display:flex;flex-direction:column;gap:12px}
+  .lang-row{display:flex;align-items:center;gap:12px}
+  .lang-row .name{font-size:13.5px;font-weight:600;width:78px}
+  .bar{flex:1;height:8px;background:var(--bg);border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+  .lang-row .lv{font-size:12.5px;color:var(--ink-soft);width:64px;text-align:right}
+
+  .plain-list{list-style:none}
+  .plain-list li{font-size:13.5px;color:var(--ink-soft);padding:6px 0 6px 18px;position:relative}
+  .plain-list li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--brand-2)}
+
+  .self-eval{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:28px 30px;font-size:14px;color:var(--ink-soft)}
+  .self-eval p{margin:10px 0}
+  .self-eval .eval-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .eval-item{background:var(--bg);border-radius:16px;padding:18px;text-align:center}
+  .eval-item .ic{font-size:24px;margin-bottom:6px}
+  .eval-item .t{font-weight:700;font-size:14px;color:var(--ink)}
+  .eval-item .d{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+  footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:36px}
+
+  /* 响应式 */
+  @media(max-width:760px){
+    .skills-grid{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+    .self-eval .eval-grid{grid-template-columns:1fr}
+    .hero{padding:32px 24px}
+    .hero h1{font-size:28px}
+    .hero-meta{gap:8px 16px;font-size:13px}
+    .job{padding:22px 20px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 登录页 ===== -->
+<div id="login">
+  <div class="login-card" id="loginCard">
+    <div class="login-logo">高</div>
+    <h1>高伊琪 · 个人简历</h1>
+    <p>本简历内容受密码保护，请输入访问密码</p>
+    <div class="login-field">
+      <input type="password" id="pwd" placeholder="请输入密码" autocomplete="off">
+    </div>
+    <button class="login-btn" id="loginBtn">查看简历</button>
+    <div class="login-err" id="err"></div>
+    <div class="login-tip">仅限受邀人员查看</div>
+  </div>
+</div>
+
+<!-- ===== 简历页 ===== -->
+<div id="resume">
+
+  <!-- 导航 -->
+  <nav class="nav" id="nav">
+    <button data-view="overview" class="active">概览</button>
+    <button data-view="experience">工作经历</button>
+    <button data-view="education">教育与校园</button>
+    <button data-view="eval">自我评价</button>
+  </nav>
+
+  <!-- ===== 视图：概览 ===== -->
+  <section class="view active" id="view-overview">
+    <header class="hero">
+      <h1>高伊琪</h1>
+      <div class="tagline">6 年教育 & 互联网运营经验 · 善用 AI 提效 · 培训赋能 · 销售转化</div>
+      <div class="hero-meta">
+        <span>📍 天津</span>
+        <span>🎂 29 岁</span>
+        <span>💼 6 年经验</span>
+        <span>📞 15701572487</span>
+        <span>✉️ 649852246@qq.com</span>
+        <span>💰 薪资面议 · 到岗时间另议</span>
+      </div>
+    </header>
+
+    <h2 class="section-title">核心能力亮点</h2>
+    <div class="skills-grid">
+      <div class="skill-card ai">
+        <div class="skill-icon">🤖</div>
+        <h3>AI 能力</h3>
+        <ul>
+          <li>熟练运用 AI 工具搭建地区业务看板，覆盖转介绍、沟通、质检等核心指标</li>
+          <li>依托 AI 与调研工具完成用户标签沉淀、分层体系与画像测绘</li>
+          <li>以 AI 辅助业务复盘与策略定位，驱动效率提升；熟练使用 WPS / Office 办公套件</li>
+          <li>具备视频剪辑、内容产出与课件设计能力</li>
+        </ul>
+        <div class="metric">
+          <span class="chip">AI 看板搭建</span>
+          <span class="chip">用户画像</span>
+          <span class="chip">数据分析</span>
+        </div>
+      </div>
+
+      <div class="skill-card train">
+        <div class="skill-icon">🎓</div>
+        <h3>培训能力</h3>
+        <ul>
+          <li>从 0 到 1 搭建企业新人训体系，覆盖企业文化、产品认知、业务沟通与专业提升</li>
+          <li>贯通培训落地、机制完善、调研反馈到效果回收的完整内训闭环</li>
+          <li>曾任储备组长协助团队管理，具备团队带教与组织协调能力</li>
+          <li>担任大型运营活动家长课堂主讲，在线直播授课与答疑</li>
+        </ul>
+        <div class="metric">
+          <span class="chip">0-1 培训体系</span>
+          <span class="chip">内训赋能</span>
+          <span class="chip">直播主讲</span>
+        </div>
+      </div>
+
+      <div class="skill-card sales">
+        <div class="skill-icon">📈</div>
+        <h3>销售能力</h3>
+        <ul>
+          <li>辅导老师岗位个人转化率平均排名前 20%，对续报转化率目标负责</li>
+          <li>通过学情沟通、社群运营与家长课堂，推动二次购买转化与完课率提升</li>
+          <li>抖音教育直播带货，单月最高成交 GMV 12,000 元</li>
+          <li>任职期间推动现有业务团队转化率提升 20%</li>
+        </ul>
+        <div class="metric">
+          <span class="chip">转化率前 20%</span>
+          <span class="chip">GMV 1.2 万/月</span>
+          <span class="chip">转化 +20%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：工作经历（时间倒序） ===== -->
+  <section class="view" id="view-experience">
+    <h2 class="section-title">工作经历</h2>
+    <div class="exp-list">
+
+      <div class="job featured">
+        <div class="job-head">
+          <h3>学科运营 · 阅读辅导老师 · 英语辅导老师（内部转岗）</h3>
+          <span class="date">2020.04 — 至今</span>
+        </div>
+        <div class="job-org">某大型互联网教育培训公司</div>
+        <ul>
+          <li><b>教学服务与转化：</b>面向 2–8 岁学员提供 1v1 答疑、学情反馈与完课督促，持续维护家长粘性沟通；结合学员特点规划学习路径，主动化解家长诉求，通过精细化社群运营促成续报，对目标转化率负责。个人转化率平均排名团队前 20%，后因数据表现突出转岗学科运营。</li>
+          <li><b>企业内训体系搭建：</b>从 0 到 1 构建新人培养体系，覆盖企业文化、产品认知、业务沟通与专业能力提升；主导培训落地、机制迭代、调研反馈与效果回收，形成完整的企业内训闭环。</li>
+          <li><b>AI 数据分析与看板：</b>运用 AI 工具搭建转介绍、沟通、质检等多类地区业务看板，支撑核心指标的实时抓取与业务复盘；跟踪用户全生命周期特征，精准打标、沉淀分层并绘制用户画像。</li>
+          <li><b>调研与策略输出：</b>借助调研工具开展用户与员工调研，基于结论定位业务异常指标，输出策略方向，带动转化率、完课率与学情沟通质量稳步提升。</li>
+          <li><b>项目管理：</b>统筹用户类活动从立项策划、执行推进、数据跟踪到复盘沉淀的全流程，产出活动效果结论，并保障常态化项目持续稳定运转。</li>
+          <li><b>家长课堂主讲：</b>担任公司大型运营活动家长课堂主讲，面向学员与家长在线直播，以专业内容带动二次购买转化、完课率与满意度提升。</li>
+        </ul>
+        <div class="job-tags">
+          <span class="tag">沟通能力</span><span class="tag">数据分析</span><span class="tag">项目管理</span>
+          <span class="tag">用户研究</span><span class="tag">需求分析</span><span class="tag">AI 工具应用</span>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>教育主播（兼职）</h3>
+          <span class="date">2023.02 — 2024.01</span>
+        </div>
+        <div class="job-org">抖音平台教育直播</div>
+        <ul>
+          <li>独立完成单日 2 小时教育直播，围绕自然拼读、小学教辅资料等内容进行讲解与种草；通过直播话术与互动引导用户付费下单，单月最高成交 GMV 12,000 元。</li>
+        </ul>
+        <div class="job-tags">
+          <span class="tag">直播带货</span><span class="tag">销售转化</span><span class="tag">口语表达</span>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>课程研发部实习生</h3>
+          <span class="date">2019.05 — 2019.09</span>
+        </div>
+        <div class="job-org">盒子鱼英语</div>
+        <ul>
+          <li>参与多品类英语课程的研发与内容编辑，与外教部门协同沟通；负责在线课程文案、物料与视频产出，校对教辅资料排版与设计，并协助课程后台管理及课件制作。</li>
+        </ul>
+        <div class="job-tags">
+          <span class="tag">沟通能力</span><span class="tag">文字功底</span><span class="tag">表达能力</span><span class="tag">创新能力</span>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>网球俱乐部实习生</h3>
+          <span class="date">2018.09 — 2019.02</span>
+        </div>
+        <div class="job-org">Châteauroux Tennis Club（法国夏斗湖市网球俱乐部）</div>
+        <ul>
+          <li>协助筹备并落地俱乐部欧洲级别联赛，负责来宾接待与现场协调；配合教练开展教学并记录学员学习情况，在国际化场景中积累跨文化沟通经验，同步提升法语应用能力。</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="job-head">
+          <h3>英语直播老师（兼职）</h3>
+          <span class="date">2016.11 — 2017.09</span>
+        </div>
+        <div class="job-org">在线英语教学</div>
+        <ul>
+          <li>依据公司课程体系面向小学生开展在线英语授课，涵盖新概念、自然拼读法、绘本阅读与语法等模块；教学期间获公司颁发的“优秀员工”称号。</li>
+        </ul>
+        <div class="job-tags">
+          <span class="tag">英语口语</span><span class="tag">课程设计</span><span class="tag">文字功底</span><span class="tag">教学能力</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 视图：教育与校园 ===== -->
+  <section class="view" id="view-education">
+    <h2 class="section-title">教育背景与语言水平</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3>🎓 教育背景</h3>
+        <div class="edu-item">
+          <div class="t">北京体育大学 · 英语（法语方向）</div>
+          <div class="d">2015.09 — 2019.06</div>
+          <p>2017.09 通过全校选拔考试进入法语实验班；2018.04 — 2019.03 赴法国奥尔良大学交换学习。GPA 3.16。</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>🗣️ 语言水平</h3>
+        <div class="lang-list">
+          <div class="lang-row">
+            <span class="name">英语</span>
+            <div class="bar"><i style="width:85%"></i></div>
+            <span class="lv">专八合格</span>
+          </div>
+          <div class="lang-row">
+            <span class="name">英语</span>
+            <div class="bar"><i style="width:75%"></i></div>
+            <span class="lv">专四合格</span>
+          </div>
+          <div class="lang-row">
+            <span class="name">法语</span>
+            <div class="bar"><i style="width:60%"></i></div>
+            <span class="lv">TCF B1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">校园经历</h2>
+    <div class="panel">
+      <ul class="plain-list">
+        <li>2016–2017 担任系外联部副部长，参与筹办首届 MLBA（北京高校外语系篮球联赛）</li>
+        <li>加入学校交响乐团弦乐队，作为小提琴手参与校级演出（中央音乐学院业余九级）</li>
+        <li>2016 学院模拟奥委会大赛代表班级参赛并获第一名；全校英文歌曲大赛第 5 名</li>
+        <li>2015 担任学校国际导引养生功比赛志愿者；参与棒球、羽毛球等多个体育社团</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 视图：自我评价 ===== -->
+  <section class="view" id="view-eval">
+    <h2 class="section-title">自我评价</h2>
+    <div class="self-eval">
+      <p>爱好广泛，擅长网球、游泳、健身等运动；小提琴已获中央音乐学院业余九级证书，具备长期坚持一件事的韧性与审美素养。</p>
+      <p>性格开朗、诚实守信、责任心强，对孩子有耐心、有爱心；具备跨部门协作能力与较强的自主学习能力。</p>
+      <p>语言表达能力突出，普通话标准，英语发音标准、口语流利；团队合作意识好，工作主动性强，善于沟通协调，组织协调能力与抗压能力兼具。</p>
+      <div class="eval-grid">
+        <div class="eval-item">
+          <div class="ic">🤝</div>
+          <div class="t">协作沟通</div>
+          <div class="d">跨部门协同 · 家长/学员沟通</div>
+        </div>
+        <div class="eval-item">
+          <div class="ic">📚</div>
+          <div class="t">学习力</div>
+          <div class="d">快速上手 · 持续迭代</div>
+        </div>
+        <div class="eval-item">
+          <div class="ic">💪</div>
+          <div class="t">抗压性</div>
+          <div class="d">目标导向 · 结果交付</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>高伊琪 · 个人简历 · 天津</footer>
+</div>
+
+<script>
+  const PWD = 'gaoyiqi';
+  const login = document.getElementById('login');
+  const resume = document.getElementById('resume');
+  const pwdInput = document.getElementById('pwd');
+  const err = document.getElementById('err');
+  const card = document.getElementById('loginCard');
+
+  function enter(){
+    login.classList.add('hidden');
+    resume.classList.add('show');
+    sessionStorage.setItem('resume_unlocked','1');
+  }
+  function tryLogin(){
+    if(pwdInput.value === PWD){
+      err.textContent = '';
+      enter();
+    }else{
+      err.textContent = '密码不正确，请重新输入';
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      pwdInput.select();
+    }
+  }
+  document.getElementById('loginBtn').addEventListener('click', tryLogin);
+  pwdInput.addEventListener('keydown', e => { if(e.key === 'Enter') tryLogin(); });
+
+  // 本次会话内刷新不重复要求输入
+  if(sessionStorage.getItem('resume_unlocked') === '1'){ enter(); }
+
+  // ===== 视图切换 =====
+  const navBtns = document.querySelectorAll('#nav button');
+  const views = document.querySelectorAll('.view');
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.view;
+      navBtns.forEach(b => b.classList.toggle('active', b === btn));
+      views.forEach(v => v.classList.toggle('active', v.id === 'view-' + target));
+    });
+  });
+</script>
+</body>
+</html>
